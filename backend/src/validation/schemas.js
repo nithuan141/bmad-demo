@@ -13,3 +13,10 @@ const ProfileUpdateSchema = z.object({
 }).strict();
 
 module.exports = { LoginSchema, ProfileUpdateSchema };
+
+const DriveListQuerySchema = z.object({
+  companyId: z.string().cuid({ message: 'companyId must be a valid id' }).optional(),
+  status: z.enum(['OPEN', 'CLOSED']).optional(),
+}).strict();
+
+module.exports.DriveListQuerySchema = DriveListQuerySchema;
