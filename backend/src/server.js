@@ -6,6 +6,7 @@ const session = require('express-session');
 const authRoutes = require('./routes/auth');
 const profileRoutes = require('./routes/profile');
 const driveRoutes = require('./routes/drives');
+const companyRoutes = require('./routes/companies');
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use(
 app.use('/api/auth', authRoutes);
 app.use('/api/me/profile', profileRoutes);
 app.use('/api/drives', driveRoutes);
+app.use('/api/companies', companyRoutes);
 
 // No stack traces leaked to clients.
 app.use((err, req, res, next) => {
@@ -36,4 +38,8 @@ app.use((err, req, res, next) => {
 });
 
 const port = process.env.PORT || 4000;
-app.listen(port, () => console.log(`PlaceTrack API listening on http://localhost:${port}`));
+if (require.main === module) {
+  app.listen(port, () => console.log(`PlaceTrack API listening on http://localhost:${port}`));
+}
+
+module.exports = app;
